@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Thank You Sister</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  overflow-x:hidden;
+  overflow-y:auto;
+  position:relative;
+  padding:20px;
+}
+
+/* ================================= */
+/* THEATER CURTAIN EFFECT */
+/* ================================= */
+
+#curtainWrapper{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:99999;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Curtains */
+
+.curtain{
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  background:
+  repeating-linear-gradient(
+    90deg,
+    #8b0000 0px,
+    #a30000 20px,
+    #7a0000 40px
+  );
+
+  box-shadow:
+  inset -10px 0 20px rgba(0,0,0,0.5),
+  inset 10px 0 20px rgba(255,255,255,0.1);
+}
+
+/* Left Curtain */
+
+.left-curtain{
+  left:0;
+  animation:openLeft 3s ease forwards;
+  animation-delay:1s;
+}
+
+/* Right Curtain */
+
+.right-curtain{
+  right:0;
+  animation:openRight 3s ease forwards;
+  animation-delay:1s;
+}
+
+/* Curtain Animation */
+
+@keyframes openLeft{
+
+  to{
+    transform:translateX(-100%);
+  }
+
+}
+
+@keyframes openRight{
+
+  to{
+    transform:translateX(100%);
+  }
+
+}
+
+/* ================================= */
+/* CONTAINER */
+/* ================================= */
+
+.container{
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  padding-top:50px;
+  padding-bottom:80px;
+  position:relative;
+  z-index:10;
+}
+
+/* ================================= */
+/* CONFETTI */
+/* ================================= */
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+
+}
+
+/* ================================= */
+/* BUDDIES */
+/* ================================= */
+
+.buddies{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
+}
+
+.buddy{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:float 3s ease-in-out infinite;
+}
+
+.tag{
+  background:white;
+  color:#ff4081;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:bold;
+  margin-bottom:12px;
+  font-size:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.head{
+  width:90px;
+  height:90px;
+  background:#ffe0bd;
+  border-radius:50%;
+  position:relative;
+}
+
+.eye{
+  width:8px;
+  height:8px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:35px;
+}
+
+.left-eye{
+  left:25px;
+}
+
+.right-eye{
+  right:25px;
+}
+
+.smile{
+  width:25px;
+  height:12px;
+  border-bottom:3px solid black;
+  border-radius:0 0 20px 20px;
+  position:absolute;
+  bottom:18px;
+  left:32px;
+}
+
+.body-shape{
+  width:100px;
+  height:120px;
+  border-radius:30px;
+  margin-top:-5px;
+}
+
+/* Brother */
+
+.brother .body-shape{
+  background:#42a5f5;
+}
+
+.brother .hair{
+  width:90px;
+  height:35px;
+  background:black;
+  position:absolute;
+  top:-5px;
+  border-radius:50px 50px 10px 10px;
+}
+
+/* Sister */
+
+.sister .body-shape{
+  background:#ff5c8a;
+}
+
+.sister .hair{
+  width:100px;
+  height:45px;
+  background:#5d4037;
+  position:absolute;
+  top:-5px;
+  left:-5px;
+  border-radius:50px;
+}
+
+/* ================================= */
+/* BUTTONS */
+/* ================================= */
+
+.main-btn,
+.thank-btn{
+
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4081;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+
+}
+
+.main-btn:hover,
+.thank-btn:hover{
+
+  background:#ff4081;
+  color:white;
+  transform:scale(1.05);
+
+}
+
+/* ================================= */
+/* MESSAGE */
+/* ================================= */
+
+.message{
+  margin-top:35px;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:25px;
+  color:white;
+  font-size:22px;
+  line-height:1.8;
+  display:none;
+  animation:fadeIn 1s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.thank-btn{
+  margin-top:25px;
+  display:none;
+}
+
+/* ================================= */
+/* POPUP */
+/* ================================= */
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:90%;
+  max-width:400px;
+  background:white;
+  padding:35px 25px;
+  border-radius:25px;
+  text-align:center;
+  z-index:999;
+  transition:0.5s;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.popup.show{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h1{
+  color:#ff4081;
+  margin-bottom:15px;
+  font-size:35px;
+}
+
+.popup p{
+  color:#555;
+  font-size:20px;
+  line-height:1.7;
+}
+
+/* ================================= */
+/* OVERLAY */
+/* ================================= */
+
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:998;
+}
+
+.overlay.show{
+  display:block;
+}
+
+/* ================================= */
+/* HEARTS */
+/* ================================= */
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  z-index:1;
+  animation:heartMove 5s linear infinite;
+}
+
+/* ================================= */
+/* ANIMATIONS */
+/* ================================= */
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes heartMove{
+
+  from{
+    transform:translateY(0);
+    opacity:1;
+  }
+
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+
+}
+
+/* ================================= */
+/* MOBILE */
+/* ================================= */
+
+@media(max-width:600px){
+
+  .head{
+    width:70px;
+    height:70px;
+  }
+
+  .body-shape{
+    width:80px;
+    height:100px;
+  }
+
+  .brother .hair{
+    width:70px;
+  }
+
+  .sister .hair{
+    width:80px;
+  }
+
+  .eye{
+    top:27px;
+  }
+
+  .left-eye{
+    left:18px;
+  }
+
+  .right-eye{
+    right:18px;
+  }
+
+  .smile{
+    left:23px;
+    bottom:14px;
+  }
+
+  .main-btn,
+  .thank-btn{
+    width:100%;
+    font-size:18px;
+  }
+
+  .message{
+    font-size:18px;
+    padding:20px;
+  }
+
+  .popup h1{
+    font-size:28px;
+  }
+
+  .popup p{
+    font-size:18px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Background Music -->
+
+<audio id="bgMusic" loop>
+
+  <source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- THEATER CURTAIN EFFECT -->
+
+<div id="curtainWrapper">
+
+  <div class="curtain left-curtain"></div>
+
+  <div class="curtain right-curtain"></div>
+
+</div>
+
+<!-- Overlay -->
+
+<div class="overlay"
+id="overlay"></div>
+
+<div class="container">
+
+  <!-- Buddies -->
+
+  <div class="buddies">
+
+    <!-- Brother -->
+
+    <div class="buddy brother">
+
+      <div class="tag">
+        Brother
+      </div>
+
+      <div class="head">
+
+        <div class="hair"></div>
+
+        <div class="eye left-eye"></div>
+
+        <div class="eye right-eye"></div>
+
+        <div class="smile"></div>
+
+      </div>
+
+      <div class="body-shape"></div>
+
+    </div>
+
+    <!-- Sister -->
+
+    <div class="buddy sister">
+
+      <div class="tag">
+        Sister
+      </div>
+
+      <div class="head">
+
+        <div class="hair"></div>
+
+        <div class="eye left-eye"></div>
+
+        <div class="eye right-eye"></div>
+
+        <div class="smile"></div>
+
+      </div>
+
+      <div class="body-shape"></div>
+
+    </div>
+
+  </div>
+
+  <!-- Main Button -->
+
+  <button class="main-btn"
+  onclick="showMessage()">
+
+    Click Surprise ❤️
+
+  </button>
+
+  <!-- Message -->
+
+  <div class="message"
+  id="messageBox">
+
+    You are not just my sister,
+    you are my best friend,
+    my happiness,
+    and my biggest support ❤️
+
+    <br><br>
+
+    Thank you for always standing beside me
+    in every difficult moment.
+    I am truly lucky to have a sister like you 💖
+
+    <br><br>
+
+    No matter how much we fight,
+    you will always remain the most special person in my life 🌸
+
+  </div>
+
+  <!-- Thank Button -->
+
+  <button class="thank-btn"
+  id="thankBtn"
+  onclick="showPopup()">
+
+    Thank You 💖
+
+  </button>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup"
+id="popup">
+
+  <h1>
+
+    Thank You Sister ❤️
+
+  </h1>
+
+  <p>
+
+    You are the most beautiful part of my life 🌸
+
+    <br><br>
+
+    Thank you for always supporting me,
+    caring for me,
+    and making my life happier 💖
+
+  </p>
+
+</div>
+
+<script>
+
+/* Remove Curtain Effect */
+
+setTimeout(() => {
+
+  document.getElementById("curtainWrapper")
+  .style.display = "none";
+
+},4500);
+
+/* Show Message + Play Song */
+
+function showMessage(){
+
+  const box =
+  document.getElementById("messageBox");
+
+  box.style.display = "block";
+
+  document.getElementById("thankBtn")
+  .style.display = "inline-block";
+
+  box.scrollIntoView({
+    behavior:"smooth"
+  });
+
+  /* Play Music */
+
+  const music =
+  document.getElementById("bgMusic");
+
+  music.play();
+
+}
+
+/* Show Popup */
+
+function showPopup(){
+
+  document.getElementById("popup")
+  .classList.add("show");
+
+  document.getElementById("overlay")
+  .classList.add("show");
+
+}
+
+/* Hearts */
+
+function createHeart(){
+
+  const heart =
+  document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "❤️";
+
+  heart.style.left =
+  Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+  (Math.random() * 20 + 15) + "px";
+
+  heart.style.animationDuration =
+  (Math.random() * 3 + 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+
+    heart.remove();
+
+  },5000);
+
+}
+
+setInterval(createHeart,300);
+
+/* Confetti */
+
+function createConfetti(){
+
+  const confetti =
+  document.createElement("div");
+
+  confetti.classList.add("confetti");
+
+  const colors = [
+    "#ff4081",
+    "#42a5f5",
+    "#ffeb3b",
+    "#4caf50",
+    "#ffffff"
+  ];
+
+  confetti.style.left =
+  Math.random() * 100 + "vw";
+
+  confetti.style.background =
+  colors[Math.floor(Math.random()*colors.length)];
+
+  confetti.style.width =
+  Math.random() * 8 + 5 + "px";
+
+  confetti.style.height =
+  Math.random() * 8 + 5 + "px";
+
+  confetti.style.animationDuration =
+  Math.random() * 3 + 2 + "s";
+
+  document.body.appendChild(confetti);
+
+  setTimeout(() => {
+
+    confetti.remove();
+
+  },5000);
+
+}
+
+for(let i=0;i<120;i++){
+
+  setTimeout(createConfetti,i*40);
+
+}
+
+</script>
+
+</body>
+</html>

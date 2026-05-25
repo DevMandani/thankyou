@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Welcome</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:380px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:30px 25px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation:fadeIn 1.2s ease;
+    }
+
+    .photo{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid white;
+      margin-bottom:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    h1{
+      color:white;
+      margin-bottom:10px;
+      font-size:32px;
+    }
+
+    p{
+      color:white;
+      margin-bottom:25px;
+      font-size:18px;
+    }
+
+    .pin-box{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    .pin{
+      width:60px;
+      height:60px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      text-align:center;
+      font-size:28px;
+      background:white;
+      color:#ff4081;
+      font-weight:bold;
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:#ff4081;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      background:#ff4081;
+      color:white;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .next-btn{
+      margin-top:20px;
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:30px;
+      background:#ff4081;
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .next-btn:hover{
+      background:white;
+      color:#ff4081;
+    }
+
+    .success{
+      color:white;
+      margin-top:15px;
+      font-size:18px;
+      display:none;
+    }
+
+    .error{
+      color:yellow;
+      margin-top:15px;
+      font-size:16px;
+      display:none;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:480px){
+
+      .container{
+        padding:25px 20px;
+      }
+
+      h1{
+        font-size:28px;
+      }
+
+      .photo{
+        width:110px;
+        height:110px;
+      }
+
+      .pin{
+        width:55px;
+        height:55px;
+        font-size:24px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Add Your Sister Photo -->
+    <img src="img/image2.jpg" class="photo">
+
+    <h1>Welcome ❤️</h1>
+
+    <p>Enter Secret Code</p>
+
+    <div class="pin-box">
+
+      <input type="password" maxlength="1" class="pin" id="pin1">
+
+      <input type="password" maxlength="1" class="pin" id="pin2">
+
+    </div>
+
+    <!-- Submit Button -->
+    <button class="submit-btn" onclick="checkPin()">
+      Submit
+    </button>
+
+    <!-- Success Message -->
+    <div class="success" id="success">
+      Correct Password ❤️
+    </div>
+
+    <!-- Error Message -->
+    <div class="error" id="error">
+      Wrong Password ❌
+    </div>
+
+    <!-- Go To Website Button -->
+    <button class="next-btn hidden" id="nextBtn"
+    onclick="goToWebsite()">
+      Open Surprise 🎁
+    </button>
+
+  </div>
+
+  <script>
+
+    const inputs = document.querySelectorAll(".pin");
+
+    inputs.forEach((input, index) => {
+
+      input.addEventListener("keyup", () => {
+
+        if(input.value.length === 1){
+
+          if(index < inputs.length - 1){
+
+            inputs[index + 1].focus();
+
+          }
+
+        }
+
+      });
+
+    });
+
+    function checkPin(){
+
+      let pin =
+      document.getElementById("pin1").value +
+      document.getElementById("pin2").value;
+
+      if(pin === "51"){
+
+        document.getElementById("success").style.display = "block";
+
+        document.getElementById("error").style.display = "none";
+
+        document.getElementById("nextBtn").classList.remove("hidden");
+
+      }
+
+      else{
+
+        document.getElementById("error").style.display = "block";
+
+        document.getElementById("success").style.display = "none";
+
+      }
+
+    }
+
+    function goToWebsite(){
+
+      window.location.href = "first.html";
+
+    }
+
+  </script>
+
+</body>
+</html>
